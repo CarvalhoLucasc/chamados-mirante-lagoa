@@ -1,0 +1,165 @@
+/* Estilos específicos do Painel do Síndico */
+.container-largo {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.box-login {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.erro-login {
+  margin-bottom: 14px;
+}
+
+.mensagem-status-lista {
+  text-align: center;
+  padding: 20px;
+  color: var(--cor-texto-suave);
+}
+
+.barra-filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grupo-botoes-filtro {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-filtro {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 2px solid var(--cor-borda);
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.btn-filtro.ativo {
+  background: var(--cor-primaria);
+  color: #ffffff;
+  border-color: var(--cor-primaria);
+}
+
+.btn-sair {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: #fed7d7;
+  color: #9b2c2c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.card-chamado-sindico {
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-left: 6px solid #ecc94b;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-chamado-sindico.andamento {
+  border-left-color: #3182ce;
+}
+
+.card-chamado-sindico.concluido {
+  border-left-color: #38a169;
+  opacity: 0.92;
+}
+
+.cabecalho-ticket {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 10px;
+}
+
+.info-morador {
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+  margin-top: 4px;
+}
+
+.mensagem-morador {
+  background: #f7fafc;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+  white-space: pre-wrap;
+}
+
+.controles-resposta label {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.controles-resposta textarea {
+  font-size: 1rem;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.acoes-ticket {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .acoes-ticket {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-andamento {
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+  border: 2px solid #3182ce;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-wpp-concluir {
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  background-color: #25d366;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-wpp-concluir:hover {
+  background-color: #1ebe5d;
+}
+
+.badge-andamento {
+  background-color: #bee3f8;
+  color: #2c5282;
+}

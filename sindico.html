@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Síndico - Mirante da Lagoa</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="sindico.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container-largo">
+      <h1>Condomínio Mirante da Lagoa</h1>
+      <p>Painel Administrativo do Síndico</p>
+    </div>
+  </header>
+
+  <main class="container-largo">
+    <!-- TELA DE LOGIN DO SÍNDICO -->
+    <section id="tela-login" class="card box-login">
+      <div class="instrucao">
+        <h2>Acesso Restrito</h2>
+        <p>Entre com seu e-mail e senha de síndico para gerenciar os chamados.</p>
+      </div>
+
+      <form id="form-login">
+        <div class="campo">
+          <label for="email-login">E-mail</label>
+          <input type="email" id="email-login" placeholder="seu@email.com" required />
+        </div>
+
+        <div class="campo">
+          <label for="senha-login">Senha</label>
+          <input type="password" id="senha-login" placeholder="••••••••" required />
+        </div>
+
+        <p id="erro-login" class="erro-msg erro-login">E-mail ou senha inválidos.</p>
+
+        <button type="submit" id="btn-entrar" class="btn-principal">ENTRAR NO PAINEL</button>
+      </form>
+    </section>
+
+    <!-- PAINEL DE GESTÃO DOS CHAMADOS -->
+    <section id="tela-painel" class="oculto">
+      <div class="barra-filtros">
+        <div class="grupo-botoes-filtro">
+          <button type="button" class="btn-filtro ativo" data-filtro="pendentes">Pendentes</button>
+          <button type="button" class="btn-filtro" data-filtro="Concluído">Concluídos</button>
+          <button type="button" class="btn-filtro" data-filtro="todos">Todos</button>
+        </div>
+        <button type="button" id="btn-logout" class="btn-sair">Sair</button>
+      </div>
+
+      <div id="lista-chamados-sindico">
+        <p class="mensagem-status-lista">Carregando chamados...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="sindico.js"></script>
+</body>
+</html>
