@@ -168,7 +168,7 @@ async function atualizarChamado(id, novoStatus, abrirWhatsApp) {
       ? `\n\n*Parecer da administração:* ${respostaTexto}` 
       : '';
 
-    const mensagemWpp = `Olá, *${chamado.nome_completo}* (${chamado.casa})! 👋\n\nInformamos que o seu chamado *${chamado.protocolo}* no *Condomínio Mirante da Lagoa* foi marcado como *CONCLUÍDO*. ✅${textoParecer}\n\nQualquer dúvida, estamos à disposição!`;
+    const mensagemWpp = `Olá, *${chamado.nome_completo}* (${chamado.casa})! \uD83C\uDFE0\n\nInformamos que o seu chamado *${chamado.protocolo}* no *Condomínio Mirante da Lagoa* foi marcado como *CONCLUÍDO*.\u2705 \n\n${textoParecer}\n\nQualquer dúvida, estamos à disposição!`;
 
     const urlWpp = `https://wa.me/${ddiTelefone}?text=${encodeURIComponent(mensagemWpp)}`;
     window.open(urlWpp, '_blank');
