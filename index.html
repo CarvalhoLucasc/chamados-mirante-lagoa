@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Chamados - Condomínio</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- SDK oficial do Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Condomínio Mirante da Lagoa</h1>
+      <p>Central de Atendimento ao Morador</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Cartão Principal do Formulário -->
+    <section id="tela-formulario" class="card">
+      <div class="instrucao">
+        <h2>Abrir Novo Chamado</h2>
+        <p>Preencha os campos abaixo para falar com a administração. Não precisa de senha.</p>
+      </div>
+
+      <form id="form-chamado" novalidate>
+        <div class="campo">
+          <label for="nome">1. Seu Nome Completo</label>
+          <input 
+            type="text" 
+            id="nome" 
+            name="nome" 
+            placeholder="Ex: Maria da Silva" 
+            autocomplete="name"
+            required 
+          />
+          <span class="erro-msg" id="erro-nome">Por favor, digite seu nome.</span>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="telefone">2. Seu Telefone / WhatsApp</label>
+            <input 
+              type="tel" 
+              id="telefone" 
+              name="telefone" 
+              placeholder="(22) 99999-9999" 
+              inputmode="tel"
+              maxlength="15"
+              required 
+            />
+            <span class="erro-msg" id="erro-telefone">Digite um telefone válido com DDD.</span>
+          </div>
+
+          <div class="campo">
+            <label for="casa">3. Número da Casa</label>
+            <input 
+              type="text" 
+              id="casa" 
+              name="casa" 
+              placeholder="Ex: Casa 06" 
+              required 
+            />
+            <span class="erro-msg" id="erro-casa">Informe a sua casa.</span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">4. O que está acontecendo?</label>
+          <textarea 
+            id="mensagem" 
+            name="mensagem" 
+            rows="4" 
+            placeholder="Explique aqui com suas palavras (ex: lâmpada queimada perto do portão, barulho, dúvida...)" 
+            required
+          ></textarea>
+          <span class="erro-msg" id="erro-mensagem">Por favor, escreva sua mensagem.</span>
+        </div>
+
+        <button type="submit" id="btn-enviar" class="btn-principal">
+          ENVIAR CHAMADO AGORA
+        </button>
+      </form>
+    </section>
+
+    <!-- Tela de Confirmação após envio -->
+    <section id="tela-sucesso" class="card oculto" aria-live="polite">
+      <div class="icone-sucesso">✓</div>
+      <h2>Chamado Enviado com Sucesso!</h2>
+      <p class="texto-destaque">O síndico já recebeu a sua mensagem.</p>
+      
+      <div class="box-protocolo">
+        <span>Número do seu protocolo:</span>
+        <strong id="numero-protocolo">#0000</strong>
+      </div>
+
+      <p class="aviso-secundario">
+        Você não precisa ligar. Assim que houver uma atualização, entraremos em contato pelo telefone informado.
+      </p>
+
+      <button type="button" id="btn-novo-chamado" class="btn-secundario">
+        Fazer Outro Chamado
+      </button>
+    </section>
+
+    <!-- Histórico salvo no próprio celular do morador -->
+    <section id="secao-historico" class="card oculto">
+      <h3>Meus Chamados Recentes</h3>
+      <p class="subtitulo-historico">Toque em "Atualizar" para ver se o síndico já respondeu:</p>
+      <div id="lista-chamados"></div>
+      <button type="button" id="btn-atualizar-status" class="btn-outline">
+        ↻ Atualizar Andamento
+      </button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
